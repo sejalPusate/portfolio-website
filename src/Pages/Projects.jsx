@@ -1,3 +1,4 @@
+import Stack from "./Stack";
 import CredentialView from "../CredentialView";
 import rag from "../assets/rag-preview.png";
 import claude from "../assets/claude-preview.png";
@@ -6,11 +7,6 @@ import edmo from "../assets/edmo-preview.png";
 import { ArrowUpRight, Github, ChevronDown } from "lucide-react";
 import { useState, useRef, useLayoutEffect } from "react";
 import {
-  CodeXml,
-  Server,
-  Monitor,
-  Database,
-  Cloud,
   FileText,
   Globe,
   ShoppingBag,
@@ -79,14 +75,6 @@ const credentials = [
   ["Data Analytics Professional Certificate", da],
   ["Project Management Professional Certificate", pm],
 ];
-const stack = [
-  [CodeXml, "Languages", "Java, Python, TypeScript, JavaScript"],
-  [Server, "Backend", "NestJS, FastAPI, Node.js"],
-  [Monitor, "Frontend", "React, Next.js, Tailwind CSS"],
-  [Database, "Data", "PostgreSQL, MongoDB, pgvector"],
-  [Cloud, "Infrastructure", "Kafka, Docker, Google Cloud"],
-];
-
 function Sample({ icon: Icon, title, label, menu, children }) {
   return (
     <figure className="sample">
@@ -324,37 +312,10 @@ function Certificates() {
     </div>
   );
 }
-function Stack() {
-  return (
-    <div className="split">
-      <div>
-        {stack.map(([Icon, label, items]) => (
-          <div className="tools" key={label}>
-            <Icon />
-            <b>{label}</b>
-            {items}
-          </div>
-        ))}
-        <details>
-          <summary>Other tools</summary>HTML, CSS, Git, GitHub, Express,
-          Postman, PHP, WordPress, Android Studio, OpenCV, scikit-learn, OpenAI,
-          Hugging Face, React Router, Framer Motion, Figma
-        </details>
-      </div>
-      <img
-        className="art"
-        width="428"
-        height="571"
-        loading="lazy"
-        src="/chip.webp"
-        alt="Exploded microchip"
-      />
-    </div>
-  );
-}
 const tabs = ["Projects", "Certificates", "Tech Stack"];
 export default function Projects() {
   const [active, set] = useState(0);
+  const [preview, setPreview] = useState(null);
   function key(e) {
     const next = {
       ArrowRight: (active + 1) % 3,
@@ -364,6 +325,7 @@ export default function Projects() {
     }[e.key];
     if (next === undefined) return;
     e.preventDefault();
+    setPreview(null);
     set(next);
     document.getElementById("tab" + next).focus();
   }
@@ -373,7 +335,14 @@ export default function Projects() {
       <h2>
         Selected <Word>work</Word>
       </h2>
-      <div role="tablist" aria-label="Selected work" onKeyDown={key}>
+      <div
+        role="tablist"
+        aria-label="Selected work"
+        onKeyDown={key}
+        style={{ "--selected": preview ?? active }}
+        onPointerLeave={() => setPreview(null)}
+      >
+        <span aria-hidden="true" className="nav-glide" />
         {tabs.map((t, i) => (
           <button
             key={t}
@@ -382,7 +351,14 @@ export default function Projects() {
             aria-controls={"panel" + i}
             aria-selected={active === i}
             tabIndex={active === i ? 0 : -1}
-            onClick={() => set(i)}
+            className={(preview ?? active) === i ? "highlighted" : undefined}
+            onPointerEnter={(e) => {
+              if (e.pointerType !== "touch") setPreview(i);
+            }}
+            onClick={() => {
+              setPreview(null);
+              set(i);
+            }}
           >
             {t}
           </button>
