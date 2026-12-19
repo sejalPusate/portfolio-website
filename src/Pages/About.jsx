@@ -55,7 +55,7 @@ export default function AboutPage() {
             <div className="flex space-x-4 pt-4">
               {/* Download Resume Button */}
               <a
-                href="/SejalPusate_Resume_SDE_FullStack.pdf" // Place your resume in public/ folder
+                href="/Sejal_Pusate_Resume_Software_Engineer.pdf" // Place your resume in public/ folder
                 download="Sejal_Pusate_Resume"
                 className="px-6 py-3 rounded-lg bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-pink-500/50"
               >

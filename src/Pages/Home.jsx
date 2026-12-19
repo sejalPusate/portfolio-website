@@ -37,7 +37,7 @@ const Home = () => {
       clearInterval(roleInterval);
       document.head.removeChild(style);
     };
-  }, []);
+  }, [roles.length]);
 
   const copyEmail = async () => {
     try {
