@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="162 162 700 700">
+  <defs>
+    <linearGradient id="edge">
+      <stop stop-color="#593693"/>
+      <stop offset=".35" stop-color="#6941af"/>
+      <stop offset=".47" stop-color="#17121f"/>
+      <stop offset=".75" stop-color="#593890"/>
+      <stop offset="1" stop-color="#794ac6"/>
+    </linearGradient>
+    <linearGradient id="dot" x2="1" y2="1">
+      <stop stop-color="#ae65f7"/>
+      <stop offset="1" stop-color="#8247f8"/>
+    </linearGradient>
+    <path id="mark" d="M466 289V379C385 317 299 316 275 371C239 464 389 465 455 536C478 561 488 592 488 626C488 757 335 817 187 725V630C284 714 407 711 407 626C407 527 189 575 189 403C189 261 355 218 466 289Z
+      M522 261H672C891 261 889 585 670 585C564 585 478 491 335 436C314 427 305 419 305 403C305 382 324 369 349 372C431 378 576 509 668 509C782 509 786 338 672 338H602V461L522 417Z
+      M522 577Q564 601 602 614V764H522Z"/>
+  </defs>
+  <rect x="162" y="162" width="700" height="700" rx="108" fill="#121317"/>
+  <use href="#mark" y="13" fill="url(#edge)"/>
+  <use href="#mark" fill="#f4f3ee"/>
+  <path fill="#f4f3ee" d="M696 381A48 48 0 1 0 721 404A21.5 21.5 0 1 1 696 381Z"/>
+  <circle cx="776" cy="708" r="61.5" fill="url(#dot)"/>
+</svg>
