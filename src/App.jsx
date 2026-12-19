@@ -166,10 +166,13 @@ function Home() {
           <div>
             <small className="status">Open to work / Pune, India</small>
             <h1>
-              Sejal <Word>Pusate</Word>
+              <span className="hero-name">Sejal</span> <Word>Pusate</Word>
             </h1>
             <strong>Software Engineer</strong>
-            <p>I build backend APIs and AI tools that show their sources.</p>
+            <p>
+              I turn “why do we still do this by hand?” into software I own from
+              first sketch to production.
+            </p>
             <div className="actions">
               <a className="pill" href="#projects">
                 View projects <ArrowDown />
@@ -302,6 +305,28 @@ function Experience() {
           />
         </article>
         <article>
+          <small>Nov 2025</small>
+          <div>
+            <h3>Infosys</h3>
+            <b>Systems Engineer Trainee · Job offer</b>
+            <div className="offer-excerpt">
+              {" "}
+              <CredentialView
+                work
+                issuer="Infosys"
+                title="Systems Engineer Trainee"
+                kind="Offer letter excerpt"
+                src={offer}
+              >
+                <p>
+                  Infosys offered Sejal Pusate the role of Systems Engineer
+                  through its trainee program.
+                </p>
+              </CredentialView>
+            </div>
+          </div>
+        </article>
+        <article>
           <small>Feb – Mar 2025</small>
           <div>
             <h3>Edunet Foundation</h3>
@@ -317,28 +342,6 @@ function Experience() {
           </div>
         </article>
       </div>
-      <div className="offer-row">
-        <small>Job offer</small>
-        <div>
-          <h3>Infosys</h3>
-          <b>Systems Engineer Trainee</b>
-        </div>
-        <CredentialView
-          work
-          issuer="Infosys"
-          title="Systems Engineer Trainee"
-          kind="Offer letter excerpt"
-          src={offer}
-        >
-          <p>
-            Infosys offered Sejal Pusate the role of Systems Engineer through
-            its trainee program.
-          </p>
-        </CredentialView>
-      </div>
-      <a href={github + "?tab=overview"}>
-        Open-source contributions <ArrowUpRight size={16} />
-      </a>
     </section>
   );
 }

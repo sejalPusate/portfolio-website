@@ -1,4 +1,5 @@
-﻿import Lenis from "lenis";
+import { edgeBounce } from "./edgeBounce";
+import Lenis from "lenis";
 
 const one = (selector) => document.querySelector(selector);
 const all = (selector) => Array.from(document.querySelectorAll(selector));
@@ -221,6 +222,8 @@ export function startMotion() {
     stops;
   function advance(y) {
     const end = stops.length - 1;
+    // Fractional zoom and smooth scrolling can leave a small gap at the edge.
+    if (y >= stops[end] - 2) chapter = end;
     if (chapter === end) return stops[end];
     while (chapter < end && y >= stops[chapter + 1] - 0.5) {
       chapter++;
@@ -237,36 +240,42 @@ export function startMotion() {
     tracks,
     last,
     engine,
+    bounce,
     disposed = false;
   const invalidate = () => {
     dirty = true;
   };
   const observer = new ResizeObserver(invalidate);
-  all("section,.hero,[role=tabpanel],article,#source").forEach((el) =>
-    observer.observe(el),
-  );
+  all(
+    "section,.hero,#projects .work svg,[role=tabpanel],article,#source",
+  ).forEach((el) => observer.observe(el));
   function clear() {
     document.body.classList.remove("writing");
     sentence.textContent = text;
     all("[data-track]").forEach((path) => path.removeAttribute("style"));
+    bounce?.destroy();
+    bounce = null;
     engine?.destroy();
     engine = null;
   }
   function reset() {
     clear();
-    if (!media.matches)
+    if (!media.matches) {
+      bounce = edgeBounce(pen);
       engine = new Lenis({
         autoRaf: false,
         lerp: 0.09,
         syncTouch: false,
         prevent: (el) => el.tagName === "DIALOG",
       });
+    }
     invalidate();
   }
   function tick(time) {
     engine?.raf(time);
     const y = scrollY;
     if (dirty || y !== last) {
+      bounce?.reset();
       if (engine) {
         try {
           if (dirty) {
@@ -276,8 +285,9 @@ export function startMotion() {
           }
           const frontier = advance(y);
           const docked = chapter === stops.length - 1;
-          // Once parked, the SVG belongs to the page and travels with the well.
-          // Between passes, leave both the pen and all painted paths untouched.
+          // A fixed pen would float over earlier sections on the way back.
+          // Resume only when we reach the furthest written point again.
+          pen.style.visibility = !docked && y < frontier - 1 ? "hidden" : "";
           if (
             dirty ||
             (!docked && y >= frontier - 0.001) ||
@@ -294,6 +304,7 @@ export function startMotion() {
       last = y;
       dirty = false;
     }
+
     frame = requestAnimationFrame(tick);
   }
   function init() {
